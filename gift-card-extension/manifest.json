@@ -2,8 +2,9 @@
   "manifest_version": 3,
   "name": "Gift Card Printer",
   "version": "1.0.0",
-  "description": "Paste a gift message, parse it, and print a 6x4in gift card.",
-  "permissions": ["storage"],
+  "description": "Reads the gift message from the order page, parses it, and prints a 6x4in gift card.",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["https://udslp.omni.manh.com/*"],
   "action": {
     "default_title": "Gift Card Printer",
     "default_popup": "popup.html",

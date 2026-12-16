@@ -6,10 +6,12 @@
 </head>
 <body>
   <h1>Gift Card Printer</h1>
-  <label for="input">Paste gift message</label>
+  <label for="input">Gift message</label>
+  <p id="status"></p>
   <textarea id="input" rows="6" placeholder="1 EA - Text of the gift message: Happy birthday!, Person who gives the gift: Sam, Person who receiving the gift: Alex"></textarea>
   <label class="check"><input type="checkbox" id="perQty"> Print one card (page) per quantity</label>
   <pre id="preview" aria-live="polite"></pre>
+  <button id="reread" class="secondary" type="button">Re-read from page</button>
   <button id="print">Print gift card</button>
   <script src="parser.js"></script>
   <script src="popup.js"></script>
