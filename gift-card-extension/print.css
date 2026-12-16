@@ -5,6 +5,7 @@
   font-style: normal;
 }
 
+/* Zero page margins are what suppress Chrome's header/footer (title, URL, date, page number). */
 @page { size: 6in 4in; margin: 0; }
 
 * { box-sizing: border-box; }
@@ -14,7 +15,7 @@ html, body { margin: 0; padding: 0; background: #fff; font-family: "Poppins", sa
 .card {
   position: relative;
   width: 6in;
-  height: 4in;
+  height: 3.99in; /* a hair under 4in so rounding can never spill onto a second page */
   overflow: hidden;
   page-break-after: always;
   break-after: page;
@@ -47,6 +48,10 @@ html, body { margin: 0; padding: 0; background: #fff; font-family: "Poppins", sa
   text-align: center;
   line-height: 1.25;
   font-size: 13pt; /* replaced by print.js */
+}
+
+@media print {
+  html, body { width: 6in; margin: 0; padding: 0; overflow: hidden; }
 }
 
 /* On-screen preview only */
