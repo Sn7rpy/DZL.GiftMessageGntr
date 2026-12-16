@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Gift Card Printer</h1>
+  <label for="input">Paste gift message</label>
+  <textarea id="input" rows="6" placeholder="1 EA - Text of the gift message: Happy birthday!, Person who gives the gift: Sam, Person who receiving the gift: Alex"></textarea>
+  <label class="check"><input type="checkbox" id="perQty" checked> Print one card per quantity</label>
+  <pre id="preview" aria-live="polite"></pre>
+  <button id="print">Print gift card</button>
+  <script src="parser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

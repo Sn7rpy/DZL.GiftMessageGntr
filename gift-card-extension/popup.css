@@ -1,0 +1,9 @@
+body { width: 340px; margin: 0; padding: 14px; font: 13px system-ui, sans-serif; color: #111; }
+h1 { font-size: 15px; margin: 0 0 10px; }
+label { display: block; margin-bottom: 4px; }
+label.check { margin: 8px 0; }
+textarea { width: 100%; box-sizing: border-box; padding: 8px; font: inherit; resize: vertical; }
+pre { margin: 8px 0; padding: 8px; background: #f3f3f3; border-radius: 4px; font-size: 11px; white-space: pre-wrap; min-height: 1em; }
+pre.error { background: #fde8e8; color: #9b1c1c; }
+button { width: 100%; padding: 9px; font: inherit; font-weight: 600; background: #111; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+button:disabled { opacity: .4; cursor: default; }
