@@ -1,61 +1,24 @@
-@font-face {
-  font-family: "Poppins";
-  src: url("fonts/Poppins-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-}
-
-/* Zero page margins are what suppress Chrome's header/footer (title, URL, date, page number). */
+/* Zero page margins also keep Chrome from printing its header/footer. */
 @page { size: 6in 4in; margin: 0; }
 
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; background: #fff; font-family: "Poppins", sans-serif; color: #000; }
+html, body { margin: 0; padding: 0; background: #fff; font: 14px system-ui, sans-serif; }
 
-/* Each card is exactly one 6in x 4in page. Measurements taken from the 1800x1200 template (300 px/in). */
-.card {
-  position: relative;
-  width: 6in;
-  height: 3.99in; /* a hair under 4in so rounding can never spill onto a second page */
-  overflow: hidden;
-  page-break-after: always;
-  break-after: page;
-}
-.card:last-child { page-break-after: auto; break-after: auto; }
-
-.from, .to {
-  position: absolute;
-  font-size: 20pt;
-  line-height: 1.1;
-  max-width: 5in;
-}
-.from { top: 0.14in; left: 0.15in; }
-.to   { bottom: 0.17in; right: 0.15in; text-align: right; }
-
-/* Message area: the space between the From/To lines, centered on the card.
-   The text inside is auto-sized by print.js to fill this box. */
-.msg-box {
-  position: absolute;
-  left: 0.4in;
-  top: 0.8in;
-  width: 5.2in;
-  height: 2.4in;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.msg {
-  max-width: 100%;
-  text-align: center;
-  line-height: 1.25;
-  font-size: 13pt; /* replaced by print.js */
-}
+.card { display: block; width: 6in; height: 4in; }
 
 @media print {
-  html, body { width: 6in; margin: 0; padding: 0; overflow: hidden; }
+  #status { display: none; }
+  /* Single card: image is out of the flow and the document has no height, so no 2nd page can appear. */
+  html, body { width: 6in; height: 0; }
+  #pages { height: 0; }
+  .card { position: absolute; top: 0; left: 0; }
+
+  /* Several cards: one image per page. */
+  html:has(body.multi), body.multi, body.multi #pages { height: auto; }
+  body.multi .card { position: relative; }
+  body.multi .card + .card { break-before: page; }
 }
 
-/* On-screen preview only */
 @media screen {
-  body { background: #ddd; padding: 20px; }
-  .card { background: #fff; margin: 0 auto 20px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  body { padding: 20px; background: #ddd; }
+  .card { margin: 0 0 20px; box-shadow: 0 2px 8px rgba(0,0,0,.25); max-width: 100%; height: auto; }
 }
